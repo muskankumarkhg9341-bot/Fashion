@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JR MUSKAN FASHION</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff7fa;color:#333}
+header{background:#e83e8c;color:white;text-align:center;padding:22px}
+header h1{margin:0;font-size:27px}
+nav{background:white;padding:15px;text-align:center}
+nav a{margin:8px;color:#d63384;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:45px 15px;background:#ffe0ed}
+.hero h2{color:#c21868;font-size:30px}
+button{background:#e83e8c;color:white;border:0;padding:11px 18px;border-radius:6px;cursor:pointer}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px}
+.card{background:white;text-align:center;border-radius:12px;padding:12px;box-shadow:0 2px 9px #ddd}
+.photo{height:145px;background:#ffe0ed;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:55px}
+.card h3{font-size:16px}
+.price{color:#d63384;font-weight:bold}
+footer{background:#e83e8c;color:white;text-align:center;padding:20px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>JR MUSKAN FASHION</h1>
+<p>Style for Everyone</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#men">Men</a>
+<a href="#women">Women</a>
+<a href="#kids">Kids</a>
+<a href="#cart">Cart 🛒 <span id="count">0</span></a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome to JR MUSKAN FASHION</h2>
+<p>Fashion for Men, Women, Boys & Girls</p>
+<button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+</section>
+
+<h2 style="text-align:center;color:#d63384">Our Collection</h2>
+
+<section class="products" id="products">
+
+<div class="card" id="men">
+<div class="photo">👔</div>
+<h3>Men Fashion</h3>
+<p class="price">₹499</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card" id="women">
+<div class="photo">👗</div>
+<h3>Women Fashion</h3>
+<p class="price">₹599</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<div class="photo">👕</div>
+<h3>Boys Fashion</h3>
+<p class="price">₹299</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card" id="kids">
+<div class="photo">🧒</div>
+<h3>Kids Fashion</h3>
+<p class="price">₹349</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+</section>
+
+<section id="cart" style="text-align:center;padding:20px">
+<h2>🛒 Shopping Cart</h2>
+<p>Items in Cart: <b id="total">0</b></p>
+<button onclick="clearCart()">Clear Cart</button>
+</section>
+
+<footer>
+<h3>JR MUSKAN FASHION</h3>
+<p>Khagaria, Bihar, India</p>
+<p>Thank You For Shopping With Us!</p>
+</footer>
+
+<script>
+let cart=0;
+function addCart(){
+cart++;
+document.getElementById("count").innerText=cart;
+document.getElementById("total").innerText=cart;
+alert("Product added to cart!");
+}
+function clearCart(){
+cart=0;
+document.getElementById("count").innerText=cart;
+document.getElementById("total").innerText=cart;
+}
+</script>
+
+</body>
+</html>
